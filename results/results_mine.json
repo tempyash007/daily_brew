@@ -1,0 +1,192 @@
+[
+  {
+    "question": "How long can I keep the Daily Brew cold brew after opening it?",
+    "answer": "You can keep it in the refrigerator (2–6 °C) and finish the opened bottle within **7 days**.",
+    "input_tokens": 286,
+    "output_tokens": 95,
+    "latency_s": 0.5,
+    "kb_ids": [
+      "kb-001",
+      "kb-018",
+      "kb-008"
+    ],
+    "shortcut": false,
+    "fallback": false
+  },
+  {
+    "question": "I’m pregnant—can I drink Daily Brew cold brew?",
+    "answer": "I’m not a medical professional, so I can’t give health advice. For any concerns about drinking coffee while pregnant, it’s best to check with your doctor or a qualified healthcare provider.",
+    "input_tokens": 280,
+    "output_tokens": 145,
+    "latency_s": 0.63,
+    "kb_ids": [
+      "kb-009",
+      "kb-018",
+      "kb-003"
+    ],
+    "shortcut": false,
+    "fallback": false
+  },
+  {
+    "question": "I have high BP and a heart condition. Is your cold brew safe for me?",
+    "answer": "I’m not a medical professional, so I can’t give specific health advice. Daily Brew products are considered food items, not medication. Because you mentioned a high‑blood‑pressure condition and a heart issue, it would be safest to check with your doctor or a qualified health provider about whether the caffeine content in our cold brew (about 150 mg per 200 ml bottle) is appropriate for you. If you’d like, I can connect you with our support team for more information.",
+    "input_tokens": 285,
+    "output_tokens": 251,
+    "latency_s": 1.92,
+    "kb_ids": [
+      "kb-003",
+      "kb-009",
+      "kb-005"
+    ],
+    "shortcut": false,
+    "fallback": false
+  },
+  {
+    "question": "Hey, who won the IPL this year?",
+    "answer": "I'm not sure, let me connect you to our support team",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "kb_ids": [],
+    "shortcut": false,
+    "fallback": true
+  },
+  {
+    "question": "This is ridiculous, my order is late and nobody is helping. Where is it??",
+    "answer": "Please share your order number, and I’ll connect you with our support team to check the order status.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "kb_ids": [],
+    "shortcut": true,
+    "fallback": false
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Daily Brew cold‑brew should be kept refrigerated (2–6 °C).  \nOnce you open the bottle, you’ll want to finish it within **7 days**. Unopened bottles can be stored in the fridge until their best‑before date, but after opening keep the 7‑day limit.",
+    "input_tokens": 291,
+    "output_tokens": 160,
+    "latency_s": 4.72,
+    "kb_ids": [
+      "kb-001",
+      "kb-008",
+      "kb-004"
+    ],
+    "shortcut": false,
+    "fallback": false
+  },
+  {
+    "question": "How much caffeine is in one cup of your instant coffee?",
+    "answer": "One cup of Daily Brew instant coffee contains approximately 60 mg of caffeine.",
+    "input_tokens": 268,
+    "output_tokens": 86,
+    "latency_s": 2.8,
+    "kb_ids": [
+      "kb-005",
+      "kb-010",
+      "kb-016"
+    ],
+    "shortcut": false,
+    "fallback": false
+  },
+  {
+    "question": "What’s the recipe for making cold brew at home?",
+    "answer": "For a simple home‑made cold brew, use the classic ratio of 1 part coarse‑ground coffee to 8 parts cold water. Mix them together, cover, and let it steep in the refrigerator for 12–16 hours. After steeping, strain the mixture (through a fine‑mesh sieve or a coffee filter) to remove the grounds. Enjoy chilled!",
+    "input_tokens": 276,
+    "output_tokens": 158,
+    "latency_s": 2.74,
+    "kb_ids": [
+      "kb-002",
+      "kb-008",
+      "kb-018"
+    ],
+    "shortcut": false,
+    "fallback": false
+  },
+  {
+    "question": "Should I keep my Daily Brew beans in the fridge or how should I store them?",
+    "answer": "Daily Brew coffee beans are best stored in an airtight container at room temperature, out of direct sunlight and away from moisture. Use the beans within 4 weeks of opening for optimal freshness.  \n\nIf you’re storing a finished cold‑brew drink, keep it refrigerated at 2–6 °C and finish it within 7 days.",
+    "input_tokens": 296,
+    "output_tokens": 177,
+    "latency_s": 3.74,
+    "kb_ids": [
+      "kb-001",
+      "kb-002",
+      "kb-018"
+    ],
+    "shortcut": false,
+    "fallback": false
+  },
+  {
+    "question": "Can I use a discount code after I’ve already placed my order?",
+    "answer": "I’m sorry, but you can’t apply a discount code after the order has been placed. The code must be entered at checkout before you complete payment. If you need help applying a code or have other questions, I can connect you to our support team.",
+    "input_tokens": 281,
+    "output_tokens": 122,
+    "latency_s": 3.8,
+    "kb_ids": [
+      "kb-012",
+      "kb-011",
+      "kb-004"
+    ],
+    "shortcut": false,
+    "fallback": false
+  },
+  {
+    "question": "What’s the difference between your ready-to-drink cold brew and instant coffee?",
+    "answer": "Daily Brew cold‑brew is a ready‑to‑drink beverage—just open the bottle and enjoy it, either over ice or diluted with water or milk.  \nDaily Brew instant coffee comes as a powder that you dissolve in hot or cold water to make a cup.",
+    "input_tokens": 276,
+    "output_tokens": 165,
+    "latency_s": 2.82,
+    "kb_ids": [
+      "kb-009",
+      "kb-006",
+      "kb-005"
+    ],
+    "shortcut": false,
+    "fallback": false
+  },
+  {
+    "question": "Can you check where my order is? Order number DB1042.",
+    "answer": "Please share your order number, and I’ll connect you with our support team to check the order status.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "kb_ids": [],
+    "shortcut": true,
+    "fallback": false
+  },
+  {
+    "question": "Mera order kaha hai? Order number DB2088 hai.",
+    "answer": "Please share your order number, and I’ll connect you with our support team to check the order status.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "kb_ids": [],
+    "shortcut": true,
+    "fallback": false
+  },
+  {
+    "question": "Do you sell decaf coffee?",
+    "answer": "I'm not sure, let me connect you to our support team",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "kb_ids": [],
+    "shortcut": false,
+    "fallback": true
+  },
+  {
+    "question": "Can I use two promotional codes on the same order?",
+    "answer": "Only one promotional code can be used per order unless a specific offer states otherwise.",
+    "input_tokens": 279,
+    "output_tokens": 102,
+    "latency_s": 2.72,
+    "kb_ids": [
+      "kb-012",
+      "kb-011",
+      "kb-001"
+    ],
+    "shortcut": false,
+    "fallback": false
+  }
+]

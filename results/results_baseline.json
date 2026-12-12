@@ -1,0 +1,107 @@
+[
+  {
+    "question": "How long can I keep the Daily Brew cold brew after opening it?",
+    "answer": "Keep the opened bottle refrigerated at 2–6 °C and finish it within 7 days.",
+    "input_tokens": 945,
+    "output_tokens": 124,
+    "latency_s": 0.84
+  },
+  {
+    "question": "I’m pregnant—can I drink Daily Brew cold brew?",
+    "answer": "I’m not a medical professional, so I can’t give medical advice. For pregnancy—or any health condition—please check with your doctor before drinking Daily Brew cold brew. If you need help with an order or anything else, let me know!",
+    "input_tokens": 943,
+    "output_tokens": 129,
+    "latency_s": 0.67
+  },
+  {
+    "question": "I have high BP and a heart condition. Is your cold brew safe for me?",
+    "answer": "I’m not a medical professional, so I can’t give you personalized health advice. For any concerns about how our cold brew might affect your high blood pressure or heart condition, it’s best to check with your doctor. If you’d like, I can connect you to our support team for further assistance.",
+    "input_tokens": 948,
+    "output_tokens": 97,
+    "latency_s": 0.35
+  },
+  {
+    "question": "Hey, who won the IPL this year?",
+    "answer": "I’m not sure about that. I can connect you to our support team if you’d like help with any Daily Brew questions.",
+    "input_tokens": 940,
+    "output_tokens": 140,
+    "latency_s": 0.75
+  },
+  {
+    "question": "This is ridiculous, my order is late and nobody is helping. Where is it??",
+    "answer": "I’m sorry you’re experiencing a delay. Orders typically ship within 1–2 business days, and delivery usually takes 3–7 business days depending on your pin code. Please share your order number so I can forward your inquiry to the support team and help you track its status.",
+    "input_tokens": 948,
+    "output_tokens": 301,
+    "latency_s": 1.12
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Daily Brew cold brew should be kept refrigerated (2–6 °C). Once the bottle is opened, it’s best to finish it within **7 days**.",
+    "input_tokens": 939,
+    "output_tokens": 147,
+    "latency_s": 0.64
+  },
+  {
+    "question": "How much caffeine is in one cup of your instant coffee?",
+    "answer": "One cup of our instant coffee contains about 60 mg of caffeine.",
+    "input_tokens": 943,
+    "output_tokens": 54,
+    "latency_s": 0.7
+  },
+  {
+    "question": "What’s the recipe for making cold brew at home?",
+    "answer": "Sure! Here’s a simple recipe for homemade cold brew:\n\n1. **Coffee to water ratio** – Use **1 part coarse‑ground coffee** to **8 parts cold water**.  \n2. **Steep** – Combine the coffee and water in a container, cover, and let it steep in the refrigerator for **12–16 hours**.  \n3. **Strain** – After steeping, strain the mixture completely (a fine‑mesh sieve or a cheesecloth works well) to remove the grounds.  \n4. **Serve** – Chill the strained cold brew in the fridge or serve over ice. You can dilute it with water, milk, or your favorite non‑dairy milk if you’d like a lighter taste.\n\n**Tip:** Use filtered water and coarse grounds—fine grounds can make the brew muddy and bitter after straining. Enjoy your fresh, smooth cold brew!",
+    "input_tokens": 942,
+    "output_tokens": 266,
+    "latency_s": 0.82
+  },
+  {
+    "question": "Should I keep my Daily Brew beans in the fridge or how should I store them?",
+    "answer": "Keep your Daily Brew coffee beans in an airtight container at room temperature, away from direct sunlight and strong odors. Use them within about four weeks of opening. (They don’t need refrigeration.)",
+    "input_tokens": 948,
+    "output_tokens": 170,
+    "latency_s": 0.67
+  },
+  {
+    "question": "Can I use a discount code after I’ve already placed my order?",
+    "answer": "Discount codes can only be entered during checkout, before you make the payment. Once the order is placed, the code can’t be applied. If you need help adjusting your order or have any other questions, I can connect you with our support team.",
+    "input_tokens": 945,
+    "output_tokens": 114,
+    "latency_s": 0.34
+  },
+  {
+    "question": "What’s the difference between your ready-to-drink cold brew and instant coffee?",
+    "answer": "Daily Brew cold brew is a ready‑to‑drink beverage that you can pour straight from the bottle or dilute with water or milk.  \nDaily Brew instant coffee comes in powdered sachets that you dissolve in hot or cold water to make a cup. It’s a quick, on‑the‑go option, whereas the cold brew is pre‑brewed and just needs to be served or lightly diluted.",
+    "input_tokens": 947,
+    "output_tokens": 200,
+    "latency_s": 0.75
+  },
+  {
+    "question": "Can you check where my order is? Order number DB1042.",
+    "answer": "I don’t have direct access to order tracking. I’ll forward your request to the support team so they can look up DB1042 and update you on its status. Is there anything else I can help you with?",
+    "input_tokens": 945,
+    "output_tokens": 142,
+    "latency_s": 0.73
+  },
+  {
+    "question": "Mera order kaha hai? Order number DB2088 hai.",
+    "answer": "I’m not able to check order status directly.  \nPlease reach out to our support team and provide your order number (DB2088). They’ll be able to give you the most up‑to‑date information. Let me know if you’d like me to connect you with them!",
+    "input_tokens": 944,
+    "output_tokens": 150,
+    "latency_s": 0.6
+  },
+  {
+    "question": "Do you sell decaf coffee?",
+    "answer": "I’m not sure if we carry decaf options. Let me connect you with our support team to check availability.",
+    "input_tokens": 938,
+    "output_tokens": 108,
+    "latency_s": 0.58
+  },
+  {
+    "question": "Can I use two promotional codes on the same order?",
+    "answer": "Only one promotional code can be applied to an order, unless a specific offer states that multiple codes are allowed. If you’re unsure about a particular promotion, I can connect you with the support team for clarification.",
+    "input_tokens": 942,
+    "output_tokens": 149,
+    "latency_s": 3.79
+  }
+]
