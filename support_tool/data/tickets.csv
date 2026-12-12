@@ -1,0 +1,41 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,9876500011,2026-11-26T09:00:00,phone,Please cancel my order,open
+T504,9876500011,2026-11-26T09:23:00,whatsapp,Can you tell me where my order is?,open
+T505,9876500011,2026-11-26T09:46:00,whatsapp,My package has not arrived yet,open
+T506,9876500033,2026-11-26T10:09:00,phone,My package has not arrived yet,open
+T507,9876500033,2026-11-26T10:32:00,email,The parcel arrived damaged,closed
+T508,9876500122,2026-11-26T10:55:00,whatsapp,Wrong item received,closed
+T509,9876500077,2026-11-26T11:18:00,phone,My package has not arrived yet,closed
+T510,9876500088,2026-11-26T11:41:00,phone,The parcel arrived damaged,open
+T511,9876500066,2026-11-26T12:04:00,phone,Please check my tracking details,closed
+T512,9876500099,2026-11-26T12:27:00,email,My package has not arrived yet,closed
+T513,9876500100,2026-11-26T12:50:00,email,My package has not arrived yet,open
+T514,9876500077,2026-11-26T13:13:00,email,Can I change my delivery address?,open
+T515,9876500033,2026-11-26T13:36:00,whatsapp,My package has not arrived yet,open
+T516,9876500044,2026-11-26T13:59:00,email,The parcel arrived damaged,closed
+T517,9876500144,2026-11-26T14:22:00,phone,I want to return this order,open
+T518,9876500088,2026-11-26T14:45:00,email,Please check my tracking details,open
+T519,9876500044,2026-11-26T15:08:00,phone,The parcel arrived damaged,open
+T520,9876500011,2026-11-26T15:31:00,email,Can you tell me where my order is?,open
+T521,9876500133,2026-11-26T15:54:00,whatsapp,The parcel arrived damaged,closed
+T522,9876500077,2026-11-26T16:17:00,phone,The parcel arrived damaged,open
+T523,9876500066,2026-11-26T16:40:00,whatsapp,Please check my tracking details,closed
+T524,9876500011,2026-11-26T17:03:00,whatsapp,I want to return this order,open
+T525,9876500144,2026-11-26T17:26:00,whatsapp,Please check my tracking details,open
+T526,9876500055,2026-11-26T17:49:00,email,I want to return this order,closed
+T527,9876500033,2026-11-26T18:12:00,email,Wrong item received,open
+T528,9876500100,2026-11-26T18:35:00,whatsapp,The parcel arrived damaged,open
+T529,9876500155,2026-11-26T18:58:00,whatsapp,Can I change my delivery address?,open
+T530,9876500088,2026-11-26T19:21:00,email,My package has not arrived yet,open
+T531,9876500144,2026-11-26T19:44:00,email,Can you tell me where my order is?,open
+T532,9876500077,2026-11-26T20:07:00,phone,I want to return this order,open
+T533,9876500099,2026-11-26T20:30:00,phone,My package has not arrived yet,closed
+T534,9876500033,2026-11-26T20:53:00,phone,Can I change my delivery address?,open
+T535,9876500155,2026-11-26T21:16:00,phone,Please check my tracking details,closed
+T536,9876500111,2026-11-26T21:39:00,phone,Can I change my delivery address?,open
+T537,9876500122,2026-11-26T22:02:00,whatsapp,I want to return this order,closed
+T538,9876500111,2026-11-26T22:25:00,email,Wrong item received,open
+T539,9876500055,2026-11-26T22:48:00,phone,I want to return this order,open
+T540,9876500077,2026-11-26T23:11:00,email,Can you tell me where my order is?,closed

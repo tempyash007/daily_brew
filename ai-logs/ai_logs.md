@@ -128,3 +128,104 @@ Updated:
 
 * Replaced the README placeholder table with the saved measurements.
 * Added this chronological session history.
+
+---
+
+## Part C session history — 2026-12-12
+
+### Support tool structure and data
+
+User requested a new `support_tool/` folder for the internal order-support tool.
+
+Completed:
+
+* Created `data/`, `templates/`, and `tests/` folders.
+* Added reproducible `make_orders.py` with fixed seed `20261212`.
+* Preserved the four supplied sample orders and two tickets.
+* Generated 1,000 orders and 40 tickets.
+* Included all four order statuses, packed orders without courier/AWB, repeated customers, repeated open tickets, and old shipped orders.
+* Added `db.py` to rebuild `support.db` with primary keys and the requested indexes.
+
+Verified data:
+
+```text
+orders: 1000
+tickets: 40
+order statuses: delivered 401, packed 163, returned 96, shipped 340
+ticket statuses: closed 13, open 27
+old shipped orders for 2026-11-26: 280
+```
+
+### Query layer
+
+User requested plain, parameterized SQLite queries.
+
+Completed in `queries.py`:
+
+* Search by phone, order ID, and AWB.
+* Return all matching customer orders newest first.
+* Return the latest order for a phone number.
+* Join open tickets with each customer’s latest order.
+* Flag shipped orders older than seven days using a parameterized reference date.
+* Flag customers with more than one open ticket.
+* Added a demo block using reference date `2026-11-26`.
+
+Verification:
+
+```text
+phone search: 68 orders, newest DB10438
+order search DB10232: returned all orders for that customer
+AWB search DL883201: 68 customer orders
+latest order: DB10438
+open tickets joined: 27
+old shipped flag: 280
+repeat open-ticket customers: 7
+empty search: []
+```
+
+### Suggested replies and web page
+
+Completed:
+
+* Added short status-specific reply templates for packed, shipped, delivered, and returned orders.
+* Added a no-order fallback reply.
+* Added FastAPI routes for the page, search, tickets, and flags.
+* Added a single Jinja2/vanilla-JS page with search, flag counts, highlighted delayed orders, editable replies, and Copy buttons.
+* No real message sending was added.
+
+Route smoke test:
+
+```text
+GET /: 200
+GET /api/search: 200, 72 orders returned
+GET /api/tickets: 200, 27 open tickets with suggested replies
+GET /api/flags: 200, 340 delayed shipments, 7 repeat-ticket customers
+```
+
+The initial server start was attempted from the project root and failed with `Could not import module "app"`. The documented fix is to start Uvicorn from `support_tool/`, or use `--app-dir support_tool` from the project root.
+
+### Search benchmark and tests
+
+Completed:
+
+* Added `bench_search.py` using a temporary 100,000-row SQLite database.
+* Added six focused tests in `tests/test_queries.py`.
+
+The first test command could not start because `pytest` was not installed. After installing the declared dependency, one assertion failed because the test expected the two delayed rows in the opposite order. The query was correct and the test expectation was fixed.
+
+Final test result:
+
+```text
+6 passed, 1 warning
+```
+
+Final benchmark:
+
+```text
+| Lookup   | Without index (ms) | With index (ms) |
+| phone    | 10.5881             | 0.0639          |
+| order ID | 0.0704              | 0.0640          |
+| AWB      | 10.9356             | 0.0679          |
+```
+
+The phone query plan changed from `SCAN orders` to `SEARCH orders USING INDEX idx_bench_phone_created`. The temporary benchmark database was deleted and `support.db` was not modified.

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Brew Support</title>
+  <style>
+    :root { color: #2f241e; background: #f7f3ef; font: 15px/1.45 Arial, sans-serif; }
+    body { max-width: 1180px; margin: 0 auto; padding: 28px; }
+    h1, h2 { margin: 0 0 12px; color: #4b2e20; } h1 { font-size: 28px; }
+    h2 { font-size: 20px; margin-top: 28px; } .subtitle, .muted, .empty { color: #725e52; }
+    .cards { display: flex; gap: 12px; margin: 20px 0; }
+    .card { background: white; border: 1px solid #e3d8d0; border-radius: 8px; padding: 14px 18px; min-width: 170px; }
+    .card strong { display: block; font-size: 26px; color: #9a4f25; }
+    .search { display: flex; gap: 8px; max-width: 650px; }
+    input, textarea { border: 1px solid #cdbfb6; border-radius: 5px; padding: 9px; font: inherit; }
+    input { flex: 1; } textarea { width: 100%; min-height: 72px; box-sizing: border-box; resize: vertical; }
+    button { border: 0; border-radius: 5px; background: #6d4028; color: white; padding: 9px 14px; cursor: pointer; }
+    button:hover { background: #4b2e20; }
+    .panel { background: white; border: 1px solid #e3d8d0; border-radius: 8px; padding: 16px; margin-top: 12px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: 9px; border-bottom: 1px solid #eee5df; white-space: nowrap; }
+    th { color: #725e52; font-size: 13px; } tr.flagged { background: #fff1e8; }
+    .status { font-weight: 600; } .status.shipped { color: #a44b18; } .status.delivered { color: #28734c; }
+    .ticket { border-top: 1px solid #eee5df; padding: 14px 0; } .ticket:first-child { border-top: 0; padding-top: 0; }
+    .ticket-head { display: flex; justify-content: space-between; gap: 12px; }
+    @media (max-width: 700px) { body { padding: 16px; } .cards { flex-wrap: wrap; } .search { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <h1>Daily Brew Support</h1>
+  <p class="subtitle">Search a customer’s orders and prepare replies for open tickets.</p>
+
+  <section class="cards">
+    <div class="card"><strong id="delayed-count">–</strong>delayed shipments</div>
+    <div class="card"><strong id="repeat-count">–</strong>customers with multiple open tickets</div>
+  </section>
+
+  <h2>Find orders</h2>
+  <div class="search">
+    <input id="search-input" placeholder="Phone, order ID or AWB">
+    <button id="search-button">Search</button>
+  </div>
+  <div id="orders" class="panel"><div class="empty">Enter a phone number, order ID or AWB.</div></div>
+
+  <h2>Open tickets</h2>
+  <div id="tickets" class="panel">Loading tickets…</div>
+
+  <script>
+    const ordersBox = document.getElementById('orders');
+    const ticketsBox = document.getElementById('tickets');
+    const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
+
+    function orderTable(orders, flaggedIds) {
+      if (!orders.length) return '<div class="empty">No matching orders found.</div>';
+      const rows = orders.map(order => `
+        <tr class="${flaggedIds.has(order.order_id) ? 'flagged' : ''}">
+          <td>${escapeHtml(order.order_id)}</td><td>${escapeHtml(order.created_at)}</td>
+          <td class="status ${escapeHtml(order.status)}">${escapeHtml(order.status)}</td>
+          <td>${escapeHtml(order.courier || '—')}</td><td>${escapeHtml(order.awb || '—')}</td>
+          <td>${escapeHtml(order.items)}</td><td>₹${escapeHtml(order.total)}</td>
+        </tr>`).join('');
+      return `<table><thead><tr><th>Order</th><th>Created</th><th>Status</th><th>Courier</th><th>AWB</th><th>Items</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    async function loadFlags() {
+      const flags = await fetch('/api/flags').then(response => response.json());
+      document.getElementById('delayed-count').textContent = flags.delayed_count;
+      document.getElementById('repeat-count').textContent = flags.multiple_open_ticket_customer_count;
+      return new Set(flags.delayed_shipments.map(order => order.order_id));
+    }
+
+    async function searchOrders(flaggedIds) {
+      const query = document.getElementById('search-input').value.trim();
+      if (!query) return;
+      const orders = await fetch('/api/search?q=' + encodeURIComponent(query)).then(response => response.json());
+      ordersBox.innerHTML = orderTable(orders, flaggedIds);
+    }
+
+    async function loadTickets() {
+      const tickets = await fetch('/api/tickets').then(response => response.json());
+      if (!tickets.length) { ticketsBox.innerHTML = '<div class="empty">No open tickets.</div>'; return; }
+      ticketsBox.innerHTML = tickets.map(ticket => `
+        <div class="ticket">
+          <div class="ticket-head"><strong>${escapeHtml(ticket.latest_order_customer_name || ticket.customer_phone)}</strong><span class="muted">${escapeHtml(ticket.channel)} · ${escapeHtml(ticket.ticket_created_at)}</span></div>
+          <div class="muted">${escapeHtml(ticket.message)} · latest order: ${escapeHtml(ticket.latest_order_id || 'none')} (${escapeHtml(ticket.latest_order_status || 'no order')})</div>
+          <textarea>${escapeHtml(ticket.suggested_reply)}</textarea>
+          <button class="copy-button">Copy</button>
+        </div>`).join('');
+      ticketsBox.querySelectorAll('.copy-button').forEach(button => button.addEventListener('click', () => {
+        navigator.clipboard.writeText(button.previousElementSibling.value);
+        button.textContent = 'Copied';
+        setTimeout(() => button.textContent = 'Copy', 1200);
+      }));
+    }
+
+    (async function start() {
+      const flaggedIds = await loadFlags();
+      document.getElementById('search-button').addEventListener('click', () => searchOrders(flaggedIds));
+      document.getElementById('search-input').addEventListener('keydown', event => { if (event.key === 'Enter') searchOrders(flaggedIds); });
+      loadTickets();
+    })();
+  </script>
+</body>
+</html>
