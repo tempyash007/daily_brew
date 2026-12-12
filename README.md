@@ -183,3 +183,7 @@ daily_brew/
 - The support page is an internal prototype with no authentication.
 - The Copy button prepares text only; it does not send messages or update tickets.
 - A future iteration could add real carrier integrations, ticket updates, audit logging, and a larger reviewed evaluation set.
+
+## If we had 1 lakh orders
+
+Yes, this search should still be fast at 1 lakh orders. I would keep the data in SQLite and retain a primary-key index on `order_id`, an index on `awb`, and the composite index on `(customer_phone, created_at DESC)`. The first two make order-ID and AWB lookups direct, while the composite index finds one customer’s orders and already supports newest-first sorting. These are B-tree indexes, so the database does not need to scan all 100,000 rows. I would confirm the plan with `EXPLAIN QUERY PLAN` and add pagination if a customer has a very large order history. If the support team later needed many concurrent writers or multiple application servers, I would move the same schema to PostgreSQL.

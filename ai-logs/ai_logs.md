@@ -1,34 +1,3 @@
-## Session log — 2026-12-12
-
-### Request
-
-Update the Part B README with the saved evaluation results, then record a transcript/session log in `ai-logs/ai_logs.md`.
-
-### Files inspected
-
-* `README.md`
-* `results/table.md`
-* `results/results_baseline.json`
-* `results/results_mine.json`
-
-### Observed saved evaluation
-
-Both result JSON files contain 15 records. The saved comparison table reported:
-
-```text
-Baseline: avg input 943.8, avg output 152.7, estimated Rs 21.55/1,000, avg latency 0.89 s, good 15/15
-Mine:     avg input 187.9, avg output 97.4,  estimated Rs 8.00/1,000,  avg latency 1.76 s, good 15/15
-```
-
-### Changes made
-
-* Replaced the placeholder results table in `README.md` with the saved 15-question measurements.
-* Added a note that the good-answer counts come from the hand-scored grading file.
-
-No API calls or evaluations were run during this README/log update.
-
-***
-
 ## Codex session history
 
 ### 2026-12-12 — Project instructions
@@ -129,7 +98,7 @@ Updated:
 * Replaced the README placeholder table with the saved measurements.
 * Added this chronological session history.
 
----
+***
 
 ## Part C session history — 2026-12-12
 
